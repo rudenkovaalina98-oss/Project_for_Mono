@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velora: перший тиждень</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#D6EFD9;--card:#F6FFF6;--ink:#4A1942;--muted:#6B4A66;--leaf:#2F8F5B;--lemon:#F6E05E;--line:#9CCDA7;--on:#4A1942;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17261C;--card:#223629;--ink:#F3E8F1;--muted:#C9B3C5;--line:#3F6A4B}}
+:root[data-theme="dark"]{--bg:#17261C;--card:#223629;--ink:#F3E8F1;--muted:#C9B3C5;--line:#3F6A4B}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 Comfortaa,"Trebuchet MS",sans-serif;padding:20px 14px 48px}
+main{max-width:1060px;margin:0 auto;display:grid;gap:18px}
+h1{font:700 clamp(26px,5vw,40px)/1.15 Comfortaa,sans-serif;margin:0 0 6px}
+h2{font:700 18px/1.2 Comfortaa,sans-serif;margin:0 0 12px}
+.hero{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
+.hero p{margin:0;color:var(--muted);max-width:52ch}
+label{font-weight:700;font-size:13px;display:block;margin-bottom:4px}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--leaf);border-radius:14px;padding:8px 12px;width:100%}
+.grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:820px){.grid{grid-template-columns:1fr 1fr;align-items:start}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:18px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+.btn{border:2px solid var(--leaf);background:var(--leaf);color:#fff;border-radius:999px;padding:7px 16px;font-weight:700}
+.ghost{border:2px solid var(--leaf);background:transparent;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.lem{background:var(--lemon);color:var(--on);border-color:var(--lemon)}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--leaf);width:0;transition:width .4s}
+.path{display:flex;justify-content:space-between;position:relative;padding:6px 8px}
+.path::before{content:"";position:absolute;left:30px;right:30px;top:35px;border-top:4px dotted var(--leaf)}
+.stone{position:relative;border:3px solid var(--leaf);background:var(--card);width:58px;height:58px;border-radius:50%;font-weight:700;display:grid;place-items:center;line-height:1.1}
+.stone small{font-size:10px;font-weight:400;display:block}
+.stone.done{background:var(--leaf);color:#fff}.stone.cur{background:var(--lemon);color:var(--on);transform:scale(1.12)}
+.day{font-weight:700;color:var(--leaf);margin:14px 0 6px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.task input{width:20px;height:20px;margin-top:3px;accent-color:#2F8F5B;padding:0}
+.task .b{flex:1}.task .done{text-decoration:line-through;color:var(--muted)}
+#log{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.m{max-width:88%;padding:9px 13px;border-radius:18px;border:2px solid var(--line)}
+.m.me{align-self:flex-end;background:var(--lemon);color:var(--on);border-color:var(--lemon)}
+.m.bot{align-self:flex-start}
+.src{font-size:12px;color:var(--muted);margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.row{display:flex;gap:8px;margin-top:10px}.row input{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.person{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.person small,.gl small{color:var(--muted);display:block}
+.person.hl{background:var(--lemon);color:var(--on);border-radius:12px;padding:8px}
+.person.hl small{color:var(--on)}
+ul{list-style:none;margin:0;padding:0}
+.ov{position:fixed;inset:0;background:rgba(20,10,20,.55);display:none;place-items:center;padding:16px;z-index:5}
+.ov.on{display:grid}
+.dlg{background:var(--card);border:2px solid var(--leaf);border-radius:26px;padding:20px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
+.err{color:var(--ink);background:var(--lemon);color:var(--on);border-radius:10px;padding:6px 10px;margin-top:8px}
+.empty{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div><h1>Ласкаво просимо у Velora</h1><p>Ваш перший тиждень в одному місці: стежка, чекліст, асистент і люди, які допоможуть. Це вигаданий фінтех, усі дані демонстраційні.</p></div>
+<div style="min-width:220px"><button class="ghost" id="theme" style="margin-bottom:10px"></button><label for="role">Ваша роль</label><select id="role"><option>Розробник</option><option>Аналітик</option><option>Підтримка клієнтів</option></select></div>
+</section>
+
+<section class="card" aria-labelledby="h-path">
+<h2 id="h-path">Стежка першого тижня</h2>
+<div class="path" id="path"></div>
+<div class="bar" role="progressbar" aria-label="Загальний прогрес"><i id="fill"></i></div>
+<div class="empty" id="pct" style="margin-top:6px"></div>
+</section>
+
+<div class="grid">
+<section class="card" id="sec-list" aria-labelledby="h-list"><h2 id="h-list">Чекліст</h2><div id="tasks"></div></section>
+
+<section class="card" id="sec-chat" aria-labelledby="h-chat">
+<h2 id="h-chat">Асистент</h2>
+<div id="log" aria-live="polite"></div>
+<div class="chips" id="sug"></div>
+<div class="row"><input id="q" placeholder="Запитайте про відпустку, доступи, навчання…" aria-label="Ваше питання"><button class="btn" id="ask">Спитати</button></div>
+</section>
+
+<section class="card" id="sec-dir" aria-labelledby="h-dir">
+<h2 id="h-dir">Хто за що відповідає</h2>
+<input id="ps" placeholder="Пошук людини чи теми" aria-label="Пошук людини чи теми">
+<div id="people"></div>
+</section>
+
+<section class="card" id="sec-gl" aria-labelledby="h-gl">
+<h2 id="h-gl">Словник термінів</h2>
+<input id="gs" placeholder="Знайти термін" aria-label="Знайти термін">
+<div id="gl"></div>
+</section>
+</div>
+
+<section class="card" aria-labelledby="h-hr">
+<h2 id="h-hr">Для HR: питання без відповіді в документах</h2>
+<ul id="hr"><li class="empty">Поки порожньо. Запитайте асистента про щось, чого немає в базі, наприклад про медстрахування.</li></ul>
+</section>
+</main>
+
+<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const PEOPLE=[
+{id:"o",n:"Олена Мельник",r:"HR-партнерка",t:"відпустки, лікарняні, документи, графік",k:["відпуст","лікарн","документ","графік","hr","страхув","медичн"]},
+{id:"a",n:"Андрій Коваль",r:"IT-підтримка",t:"доступи, VPN, ноутбуки, пошта",k:["доступ","vpn","ноутбук","пошт","пароль","техніка"]},
+{id:"i",n:"Ірина Савчук",r:"Бухгалтерія",t:"виплати, відрядження, компенсації",k:["зарплат","виплат","відряджен","компенсац","чек"]},
+{id:"m",n:"Максим Бондар",r:"Наставник інженерів",t:"код-рев’ю, git, архітектура",k:["код","рев","git","pull","архітектур"]},
+{id:"s",n:"Софія Лисенко",r:"Керівниця аналітики",t:"дані, дашборди, SQL",k:["дашборд","дані","даних","sql","звіт"]},
+{id:"t",n:"Тарас Гнатюк",r:"Безпека",t:"шахрайство, фішинг, політики",k:["шахра","безпек","фішинг","витік"]},
+{id:"n",n:"Наталя Шевчук",r:"Навчання і розвиток",t:"курси, конференції, бюджет",k:["навчан","курс","конференц","бюджет","книг"]}];
+const P=id=>PEOPLE.find(p=>p.id===id);
+
+const KB=[
+{k:["відпуст","відгул"],a:"Відпустка триває 24 календарні дні на рік. Подайте заявку в HR-порталі щонайменше за 14 днів, керівник погодить її за два робочі дні.",s:"Політика відпусток",p:"o"},
+{k:["лікарн","хворі","захворі"],a:"Лікарняний оформлюється електронно. Повідомте керівника в перший день, а номер листка передайте HR.",s:"Політика відпусток",p:"o"},
+{k:["доступ","пароль","vpn","акаунт","логін"],a:"Доступи видає IT-підтримка після реєстрації. VPN налаштовується через корпоративний застосунок, а двофакторна автентифікація обов’язкова.",s:"Інструкція з доступів",p:"a"},
+{k:["ноутбук","обладнан","монітор","техніка"],a:"Ноутбук видають у перший день. Якщо щось зламалось, створіть заявку в IT-підтримку з описом проблеми.",s:"Обладнання",p:"a"},
+{k:["зарплат","виплат","аванс","відряджен","компенсац"],a:"Виплати відбуваються двічі на місяць: 10-го і 25-го. Відрядження й компенсації подаються через бухгалтерію разом із чеками.",s:"Фінанси",p:"i"},
+{k:["навчан","курс","конференц","книг","бюджет"],a:"На навчання є річний бюджет 20 000 грн. Оберіть курс, узгодьте його з керівником і подайте заявку відділу навчання.",s:"Розвиток",p:"n"},
+{k:["код","рев","git","pull"],a:"Кожен pull request переглядають щонайменше двоє колег. Опис має пояснювати, що і навіщо змінено, а тести проходять автоматично.",s:"Інженерні практики",p:"m"},
+{k:["шахра","безпек","фішинг","витік","підозр"],a:"Якщо помітили підозрілу активність, одразу напишіть у канал безпеки й не видаляйте листів чи повідомлень. Нікому не передавайте паролі й коди.",s:"Політика безпеки",p:"t"},
+{k:["дашборд","дані","даних","sql"],a:"Доступ до дашбордів дають після навчання з роботи з персональними даними. Запит подається аналітичній команді.",s:"Дані та аналітика",p:"s"},
+{k:["офіс","графік","дрес","гібрид","віддален"],a:"Графік гібридний: три дні в офісі й два віддалено. Дрес-код вільний, головне, щоб було зручно.",s:"Робота в команді",p:"o"},
+{k:["наставник","знайом","перший"],a:"Кожному новачку призначають наставника на три місяці. Він допоможе з тим, чого немає в документах.",s:"Адаптація",p:"m"}];
+
+const GL=[["SLA","Погоджений час, за який команда має відреагувати на запит."],["KYC","Перевірка особи клієнта перед наданням фінансових послуг."],["AML","Заходи проти відмивання грошей."],["PR","Pull request: пропозиція змін у коді, яку переглядають колеги."],["1:1","Особиста зустріч із керівником для розмови про роботу й розвиток."],["Інцидент","Збій чи подія, що впливає на клієнтів або безпеку й потребує швидкої реакції."]];
+
+const TASKS=[
+{id:"t1",d:1,t:"Зареєструйте доступи",a:["reg"]},
+{id:"t2",d:1,t:"Налаштуйте ноутбук і VPN",a:["chat","Як налаштувати VPN?"]},
+{id:"t3",d:2,t:"Познайомтесь із наставником",a:["person","m"]},
+{id:"t4",d:2,t:"Дізнайтесь про відпустки й лікарняні",a:["chat","Як оформити відпустку?"]},
+{id:"t5",d:3,t:"Зробіть свій перший pull request",r:"Розробник",a:["chat","Як проходить код-рев’ю?"]},
+{id:"t6",d:3,t:"Отримайте доступ до дашбордів",r:"Аналітик",a:["chat","Як отримати доступ до даних?"]},
+{id:"t7",d:3,t:"Прочитайте політику щодо шахрайства",r:"Підтримка клієнтів",a:["chat","Що робити при шахрайстві?"]},
+{id:"t8",d:3,t:"Вивчіть внутрішні терміни",a:["gl","SLA"]},
+{id:"t9",d:4,t:"Оберіть курс за бюджетом навчання",a:["chat","Як використати бюджет на навчання?"]},
+{id:"t10",d:5,t:"Проведіть першу зустріч 1:1 з керівником",a:["dir"]}];
+const LBL={reg:"Реєстрація",chat:"Запитати в чаті",person:"Написати",gl:"У словнику",dir:"До довідника"};
+
+let role=store.get("role","Розробник"),done=new Set(store.get("done",[])),threads={},unk=[];
+const mine=()=>TASKS.filter(t=>!t.r||t.r===role);
+const days=[1,2,3,4,5];
+
+function render(){
+  const list=mine(),tot=list.length,dn=list.filter(t=>done.has(t.id)).length;
+  $("fill").style.width=(tot?dn/tot*100:0)+"%";$("pct").textContent=`Виконано ${dn} з ${tot}`;
+  const first=days.find(d=>list.some(t=>t.d===d&&!done.has(t.id)));
+  const p=$("path");p.textContent="";
+  days.forEach(d=>{const ts=list.filter(t=>t.d===d),dd=ts.filter(t=>done.has(t.id)).length;
+    const b=el("button","stone"+(dd===ts.length?" done":d===first?" cur":""));
+    b.setAttribute("aria-label",`День ${d}: ${dd} з ${ts.length}`);
+    b.append("День "+d);const s=el("small",null,dd+"/"+ts.length);b.appendChild(s);
+    b.onclick=()=>$("day"+d).scrollIntoView({behavior:"smooth",block:"start"});p.appendChild(b)});
+  const box=$("tasks");box.textContent="";
+  days.forEach(d=>{const h=el("div","day","День "+d);h.id="day"+d;box.appendChild(h);
+    list.filter(t=>t.d===d).forEach(t=>{
+      const r=el("div","task"),c=el("input");c.type="checkbox";c.checked=done.has(t.id);c.setAttribute("aria-label",t.t);
+      c.onchange=()=>{c.checked?done.add(t.id):done.delete(t.id);store.set("done",[...done]);render();finish()};
+      const b=el("div","b"),tt=el("div",done.has(t.id)?"done":"",t.t);b.appendChild(tt);
+      const a=el("button","ghost",LBL[t.a[0]]);a.onclick=()=>act(t);b.appendChild(a);r.append(c,b);box.appendChild(r)})});
+}
+function act(t){const[k,v]=t.a;
+  if(k==="chat"){$("sec-chat").scrollIntoView({behavior:"smooth"});ask(v)}
+  else if(k==="reg")openReg(t.id);
+  else if(k==="person")openDM(v,"Привіт! Я щойно приєднався(-лась) до команди. Коли буде хвилинка, давай познайомимось і домовимось про перші кроки?");
+  else if(k==="gl"){$("sec-gl").scrollIntoView({behavior:"smooth"});$("gs").value=v;renderGl()}
+  else{$("sec-dir").scrollIntoView({behavior:"smooth"})}
+}
+function complete(id){done.add(id);store.set("done",[...done]);render();finish()}
+const seen=new Set();
+function finish(){const l=mine();
+  if(!l.length||seen.has(role)||$("ov").classList.contains("on")||!l.every(t=>done.has(t.id)))return;
+  seen.add(role);const d=modal();
+  d.appendChild(el("h2",null,"Вітаємо, онбординг у Velora завершено!"));
+  d.appendChild(el("p",null,"Ви пройшли всі кроки першого тижня. Це сильний старт."));
+  d.appendChild(el("div","day","Що далі"));
+  const u=el("ul");["Напишіть своєму онбординг-спеціалісту: розкажіть, що було корисним і чого бракувало.","Домовтесь із керівником про план на перший місяць.","Попросіть наставника переглянути ваші перші задачі й дати відгук.","Поверніться до асистента, коли виникне нове питання."].forEach(x=>{const li=el("li","person",x);u.appendChild(li)});
+  d.appendChild(u);
+  const r=el("div","row"),w=el("button","btn","Написати онбординг-спеціалісту"),c=el("button","ghost","Закрити");
+  w.onclick=()=>openDM("o","Привіт, Олено! Я завершив(-ла) чекліст першого тижня у Velora. Дякую за підтримку! Давай обговоримо наступні кроки й мій відгук про онбординг.");
+  c.onclick=close;r.append(w,c);d.appendChild(r);w.focus()}
+
+/* chat */
+function bubble(cls){const m=el("div","m "+cls);$("log").appendChild(m);$("log").scrollTop=1e6;return m}
+function contactBtn(p,q){const b=el("button","ghost lem",p.n+" ("+p.r+")");b.onclick=()=>openDM(p.id,draft(p,q));return b}
+function draft(p,q){return `Привіт, ${p.n.split(" ")[0]}! Я новенький(-а) в команді (${role}). Підкажи, будь ласка: ${q}`}
+function ask(text){
+  const q=(text||$("q").value).trim();if(!q)return;$("q").value="";
+  bubble("me").textContent=q;
+  const l=q.toLowerCase();let best=null,bs=0;
+  KB.forEach(e=>{const s=e.k.filter(w=>l.includes(w)).length;if(s>bs){bs=s;best=e}});
+  const m=bubble("bot");
+  if(best){m.appendChild(el("div",null,best.a));
+    m.appendChild(el("div","src","Джерело: "+best.s+". Впевненість: "+(bs>1?"висока":"помірна")));
+    const a=el("div","acts");a.appendChild(contactBtn(P(best.p),q));m.appendChild(a);return}
+  m.appendChild(el("div",null,"У документах я цього не знайшла, тому не вигадуватиму відповідь. Допомогти можуть:"));
+  let c=PEOPLE.filter(p=>p.k.some(w=>l.includes(w)));if(!c.length)c=[P("o")];
+  const a=el("div","acts");c.slice(0,2).forEach(p=>a.appendChild(contactBtn(p,q)));m.appendChild(a);
+  const e=unk.find(u=>u.q.toLowerCase()===l);e?e.n++:unk.push({q,n:1});renderHr();
+}
+function renderHr(){const u=$("hr");u.textContent="";
+  [...unk].sort((a,b)=>b.n-a.n).forEach(x=>{const li=el("li","person");li.append(el("span",null,x.q),el("b",null,"×"+x.n));u.appendChild(li)})}
+$("ask").onclick=()=>ask();$("q").onkeydown=e=>{if(e.key==="Enter")ask()};
+["Як оформити відпустку?","Як налаштувати VPN?","Що з медстрахуванням?"].forEach(s=>{const b=el("button","ghost",s);b.onclick=()=>ask(s);$("sug").appendChild(b)});
+
+/* directory + glossary */
+function renderDir(hl){const f=$("ps").value.toLowerCase(),c=$("people");c.textContent="";
+  PEOPLE.filter(p=>(p.n+p.r+p.t).toLowerCase().includes(f)).forEach(p=>{
+    const r=el("div","person"+(p.id===hl?" hl":"")),d=el("div");d.append(el("b",null,p.n),el("small",null,p.r+": "+p.t));
+    const b=el("button","ghost","Написати");b.onclick=()=>openDM(p.id,`Привіт, ${p.n.split(" ")[0]}! Я новенький(-а) в команді (${role}). Хотів(-ла) б познайомитись і дізнатися, з чим до тебе можна звертатись.`);r.append(d,b);c.appendChild(r)})}
+function renderGl(){const f=$("gs").value.toLowerCase(),c=$("gl");c.textContent="";
+  GL.filter(g=>(g[0]+g[1]).toLowerCase().includes(f)).forEach(g=>{const r=el("div","person gl"),d=el("div");d.append(el("b",null,g[0]),el("small",null,g[1]));r.appendChild(d);c.appendChild(r)})}
+$("ps").oninput=()=>renderDir();$("gs").oninput=renderGl;
+
+/* modal */
+const close=()=>$("ov").classList.remove("on");
+function modal(){$("dlg").textContent="";$("ov").classList.add("on");return $("dlg")}
+$("ov").onclick=e=>{if(e.target===$("ov"))close()};document.onkeydown=e=>{if(e.key==="Escape")close()};
+function openDM(id,text){const p=P(id),d=modal();
+  d.appendChild(el("h2",null,p.n));d.appendChild(el("div","empty",p.r));
+  const log=el("div");log.style.cssText="display:flex;flex-direction:column;gap:8px;margin:12px 0";d.appendChild(log);
+  const add=(c,x)=>{const m=el("div","m "+c,x);log.appendChild(m)};
+  (threads[id]=threads[id]||[]).forEach(([c,x])=>add(c,x));
+  d.appendChild(el("label",null,"Повідомлення (можна відредагувати)"));
+  const ta=el("textarea");ta.rows=4;ta.value=text||"";d.appendChild(ta);
+  const r=el("div","row"),s=el("button","btn","Надіслати"),x=el("button","ghost","Закрити");
+  s.onclick=()=>{const v=ta.value.trim();if(!v)return;threads[id].push(["me",v]);add("me bot",v);log.lastChild.className="m me";ta.value="";
+    setTimeout(()=>{const a="Привіт! Дякую за питання. Подивлюсь і відповім протягом дня.";threads[id].push(["bot",a]);if($("ov").classList.contains("on"))add("bot",a)},1200)};
+  x.onclick=close;r.append(s,x);d.appendChild(r);ta.focus();renderDir(id)}
+function openReg(taskId){const d=modal();d.appendChild(el("h2",null,"Реєстрація доступів"));
+  const f={};[["n","Ім’я та прізвище"],["e","Робоча пошта"]].forEach(([k,l])=>{d.appendChild(el("label",null,l));f[k]=el("input");f[k].style.marginBottom="10px";d.appendChild(f[k])});
+  d.appendChild(el("div","empty","Роль: "+role));
+  const err=el("div");d.appendChild(err);const r=el("div","row"),s=el("button","btn","Створити заявку"),x=el("button","ghost","Скасувати");
+  s.onclick=()=>{if(!f.n.value.trim()||!f.e.value.includes("@")){err.className="err";err.textContent="Вкажіть ім’я та коректну пошту.";return}
+    d.textContent="";d.appendChild(el("h2",null,"Заявку створено"));d.appendChild(el("p",null,"IT-підтримка надішле доступи на "+f.e.value.trim()+" протягом робочого дня."));
+    const o=el("button","btn","Готово");o.onclick=close;d.appendChild(o);complete(taskId)};
+  x.onclick=close;r.append(s,x);d.appendChild(r);f.n.focus()}
+
+const mq=matchMedia("(prefers-color-scheme: dark)");let theme=store.get("theme",mq.matches?"dark":"light");
+function setTheme(t){theme=t;document.documentElement.setAttribute("data-theme",t);$("theme").textContent=t==="dark"?"Світла тема":"Темна тема";store.set("theme",t)}
+$("theme").onclick=()=>setTheme(theme==="dark"?"light":"dark");setTheme(theme);
+$("role").value=role;$("role").onchange=e=>{role=e.target.value;store.set("role",role);render()};
+bubble("bot").textContent="Привіт! Я відповідаю за документами компанії. Якщо відповіді там немає, я чесно скажу про це і підкажу, кому написати.";
+render();renderDir();renderGl();
+</script>
+</body>
+</html>
